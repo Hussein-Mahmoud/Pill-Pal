@@ -3,6 +3,7 @@ import { Check, X, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DoseStatus, useStore } from "@/hooks/use-store";
+import { useTranslation } from "react-i18next";
 
 interface DoseCardProps {
   id: string;
@@ -16,6 +17,7 @@ export function DoseCard({ id, medicationName, scheduledTime, status, isHistory 
   const markDose = useStore((state) => state.markDose);
   const time = parseISO(scheduledTime);
   const isLate = isPast(time) && status === 'pending';
+  const { t } = useTranslation();
 
   const handleAction = (newStatus: DoseStatus) => {
     markDose(id, newStatus);
@@ -32,7 +34,7 @@ export function DoseCard({ id, medicationName, scheduledTime, status, isHistory 
           "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider",
           status === 'taken' ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
         )}>
-          {status}
+          {t(`history.${status}`)}
         </div>
       </div>
     );
@@ -68,7 +70,7 @@ export function DoseCard({ id, medicationName, scheduledTime, status, isHistory 
           className="flex-1 rounded-xl bg-primary hover:bg-primary/90 text-white font-semibold shadow-md shadow-primary/20 h-11"
         >
           <Check className="w-4 h-4 mr-2" />
-          Take
+          {t("dose.take")}
         </Button>
         <Button 
           variant="outline"
@@ -76,7 +78,7 @@ export function DoseCard({ id, medicationName, scheduledTime, status, isHistory 
           className="flex-1 rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold h-11"
         >
           <X className="w-4 h-4 mr-2" />
-          Skip
+          {t("dose.skip")}
         </Button>
       </div>
     </div>

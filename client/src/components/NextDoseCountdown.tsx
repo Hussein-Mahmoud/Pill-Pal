@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { differenceInMinutes, differenceInHours, parseISO } from 'date-fns';
 import { Timer } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface NextDoseCountdownProps {
   nextDoseTime: string | null;
@@ -9,6 +10,7 @@ interface NextDoseCountdownProps {
 
 export function NextDoseCountdown({ nextDoseTime, medicationName }: NextDoseCountdownProps) {
   const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number } | null>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!nextDoseTime) return;
@@ -59,7 +61,7 @@ export function NextDoseCountdown({ nextDoseTime, medicationName }: NextDoseCoun
       <div className="relative z-10">
         <div className="flex items-center gap-2 mb-2 text-blue-100 font-medium text-sm uppercase tracking-wide">
           <Timer className="w-4 h-4" />
-          <span>Next Dose In</span>
+          <span>{t("home.next_dose")}</span>
         </div>
         
         <div className="flex items-baseline gap-1 mb-1">

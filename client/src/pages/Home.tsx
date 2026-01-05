@@ -7,9 +7,11 @@ import { MedicationList } from "@/components/MedicationList";
 import { AddMedicationDialog } from "@/components/AddMedicationDialog";
 import { NextDoseCountdown } from "@/components/NextDoseCountdown";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
   const { getUpcomingDoses, generateDoses } = useStore();
+  const { t } = useTranslation();
   
   // Initialize notification system
   useNotifications();
@@ -26,7 +28,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-24 font-body">
-      <Header title="My Meds" subtitle="Daily Overview" />
+      <Header title={t("app.title")} subtitle="Daily Overview" />
       
       <main className="px-6 py-6 max-w-2xl mx-auto space-y-8 animate-enter">
         <NextDoseCountdown 
@@ -44,20 +46,20 @@ export default function Home() {
               value="upcoming" 
               className="rounded-xl font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary"
             >
-              Upcoming Doses
+              {t("home.upcoming")}
             </TabsTrigger>
             <TabsTrigger 
               value="meds" 
               className="rounded-xl font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary"
             >
-              Prescriptions
+              {t("home.active_meds")}
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="upcoming" className="space-y-4 outline-none">
             {upcomingDoses.length === 0 ? (
               <div className="text-center py-12">
-                <p className="text-slate-400 font-medium">No pending doses.</p>
+                <p className="text-slate-400 font-medium">{t("home.no_meds")}</p>
               </div>
             ) : (
               upcomingDoses.slice(0, 5).map((dose) => (

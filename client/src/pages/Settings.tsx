@@ -1,11 +1,14 @@
 import { Header, Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Bell, Moon, Trash2, HelpCircle, ChevronRight, Shield } from "lucide-react";
+import { Bell, Moon, Trash2, HelpCircle, ChevronRight, Shield, Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function Settings() {
   const { toast } = useToast();
+  const { t, i18n } = useTranslation();
 
   const handleClearData = () => {
     if (confirm("Are you sure? This will delete all your data.")) {
@@ -39,9 +42,13 @@ export default function Settings() {
     }
   };
 
+  const handleLanguageChange = (lang: string) => {
+    i18n.changeLanguage(lang);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 pb-24">
-      <Header title="Settings" />
+      <Header title={t("nav.settings")} />
       
       <main className="px-6 py-6 max-w-2xl mx-auto space-y-8 animate-enter">
         
@@ -50,13 +57,31 @@ export default function Settings() {
           <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
             Preferences
           </h2>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="bg-purple-50 p-2.5 rounded-xl text-purple-600">
+                <Languages className="w-5 h-5" />
+              </div>
+              <div className="text-sm font-medium text-slate-900">{t("settings.language")}</div>
+            </div>
+            <Select value={i18n.language} onValueChange={handleLanguageChange}>
+              <SelectTrigger className="w-24 h-9 rounded-xl border-slate-200">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="rounded-xl">
+                <SelectItem value="en">English</SelectItem>
+                <SelectItem value="ar">العربية</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
           
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="bg-blue-50 p-2.5 rounded-xl text-primary">
                 <Bell className="w-5 h-5" />
               </div>
-              <div className="text-sm font-medium text-slate-900">Push Notifications</div>
+              <div className="text-sm font-medium text-slate-900">{t("settings.notifications")}</div>
             </div>
             <Button variant="ghost" className="text-primary font-semibold text-sm" onClick={handleTestNotification}>
               Test
@@ -68,7 +93,7 @@ export default function Settings() {
               <div className="bg-indigo-50 p-2.5 rounded-xl text-indigo-500">
                 <Moon className="w-5 h-5" />
               </div>
-              <div className="text-sm font-medium text-slate-900">Dark Mode</div>
+              <div className="text-sm font-medium text-slate-900">{t("settings.dark_mode")}</div>
             </div>
             <Switch disabled />
           </div>

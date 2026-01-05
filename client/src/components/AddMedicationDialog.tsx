@@ -7,12 +7,14 @@ import { Plus } from "lucide-react";
 import { useStore } from "@/hooks/use-store";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTranslation } from "react-i18next";
 
 export function AddMedicationDialog() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [firstDoseTime, setFirstDoseTime] = useState("");
   const [interval, setInterval] = useState("8");
+  const { t } = useTranslation();
   
   const addMedication = useStore((state) => state.addMedication);
   const { toast } = useToast();
@@ -54,17 +56,17 @@ export function AddMedicationDialog() {
           className="rounded-full h-14 px-8 shadow-lg shadow-primary/25 bg-gradient-to-r from-primary to-primary/90 hover:to-primary hover:scale-[1.02] active:scale-95 transition-all duration-300 font-semibold text-base"
         >
           <Plus className="w-5 h-5 mr-2" />
-          Add Prescription
+          {t("home.add_med")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md rounded-2xl gap-6">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center">New Prescription</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-center">{t("home.add_med")}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-slate-600 font-medium ml-1">Medication Name</Label>
+            <Label htmlFor="name" className="text-slate-600 font-medium ml-1">{t("med.name")}</Label>
             <Input
               id="name"
               placeholder="e.g. Amoxicillin"
@@ -77,7 +79,7 @@ export function AddMedicationDialog() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="time" className="text-slate-600 font-medium ml-1">First Dose</Label>
+              <Label htmlFor="time" className="text-slate-600 font-medium ml-1">{t("med.first_dose")}</Label>
               <Input
                 id="time"
                 type="datetime-local"
@@ -89,7 +91,7 @@ export function AddMedicationDialog() {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="interval" className="text-slate-600 font-medium ml-1">Interval</Label>
+              <Label htmlFor="interval" className="text-slate-600 font-medium ml-1">{t("med.interval")}</Label>
               <Select value={interval} onValueChange={setInterval}>
                 <SelectTrigger className="h-12 rounded-xl bg-slate-50 border-slate-200">
                   <SelectValue placeholder="Select" />
@@ -106,7 +108,7 @@ export function AddMedicationDialog() {
           </div>
 
           <Button type="submit" className="w-full h-12 rounded-xl text-base font-semibold shadow-lg shadow-primary/20">
-            Save Prescription
+            {t("med.save")}
           </Button>
         </form>
       </DialogContent>

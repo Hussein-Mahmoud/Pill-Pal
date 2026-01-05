@@ -3,14 +3,16 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Trash2, Bell, BellOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export function MedicationList() {
   const { medications, toggleMedication, deleteMedication, toggleNotification } = useStore();
+  const { t } = useTranslation();
 
   if (medications.length === 0) {
     return (
       <div className="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-        <p className="text-slate-500">No prescriptions yet.</p>
+        <p className="text-slate-500">{t("home.no_meds")}</p>
       </div>
     );
   }

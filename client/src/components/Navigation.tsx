@@ -1,14 +1,16 @@
 import { Link, useLocation } from "wouter";
 import { Home, History, Settings, Pill } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export function Navigation() {
   const [location] = useLocation();
+  const { t } = useTranslation();
 
   const navItems = [
-    { href: "/", icon: Home, label: "Home" },
-    { href: "/history", icon: History, label: "History" },
-    { href: "/settings", icon: Settings, label: "Settings" },
+    { href: "/", icon: Home, label: t("nav.home") },
+    { href: "/history", icon: History, label: t("nav.history") },
+    { href: "/settings", icon: Settings, label: t("nav.settings") },
   ];
 
   return (
